@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أبو عدي للاستيراد | خدمات الدعاية والإعلان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css">
+<style>
+  :root{
+    --bg:#0d0f12;
+    --panel:#15181d;
+    --panel-2:#1b1f26;
+    --steel:#2a2e35;
+    --amber:#ff7a33;
+    --amber-glow: rgba(255,122,51,.55);
+    --cyan:#28e0c9;
+    --cyan-glow: rgba(40,224,201,.5);
+    --off:#f3efe6;
+    --muted:#9aa0aa;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse at 15% -10%, rgba(255,122,51,.10), transparent 45%),
+      radial-gradient(ellipse at 90% 10%, rgba(40,224,201,.08), transparent 40%),
+      var(--bg);
+    color:var(--off);
+    font-family:'Tajawal','Cairo',sans-serif;
+    overflow-x:hidden;
+  }
+  [dir="rtl"] body, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] .brand, [dir="rtl"] .btn, [dir="rtl"] .card-title{
+    font-family:'Cairo','Tajawal',sans-serif;
+  }
+  .display{font-family:'Cairo',sans-serif; font-weight:900; letter-spacing:.5px;}
+  ::selection{background:var(--amber); color:#111;}
+
+  /* ---------- Neon text ---------- */
+  .neon-amber{
+    color:var(--off);
+    text-shadow:
+      0 0 6px var(--amber-glow),
+      0 0 18px var(--amber-glow),
+      0 0 40px rgba(255,122,51,.25);
+  }
+  .neon-cyan{
+    color:var(--off);
+    text-shadow:
+      0 0 6px var(--cyan-glow),
+      0 0 18px var(--cyan-glow),
+      0 0 40px rgba(40,224,201,.2);
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    background:rgba(13,15,18,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    position:sticky; top:0; z-index:1000;
+  }
+  .brand{font-weight:900; font-size:1.25rem; color:var(--off); text-decoration:none; display:flex; align-items:center; gap:.6rem;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--amber); box-shadow:0 0 10px var(--amber), 0 0 20px var(--amber-glow); animation:flicker 3.2s infinite ease-in-out;}
+  @keyframes flicker{
+    0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;}
+    20%,24%,55%{opacity:.35;}
+  }
+  .lang-switch{
+    border:1px solid var(--steel); background:var(--panel); color:var(--muted);
+    border-radius:999px; padding:.4rem .9rem; font-size:.85rem; font-weight:700;
+    display:flex; align-items:center; gap:.5rem; cursor:pointer; transition:.25s;
+  }
+  .lang-switch:hover{border-color:var(--cyan); color:var(--cyan);}
+  .tel-pill{
+    border:1px solid var(--steel); border-radius:999px; padding:.35rem .8rem;
+    color:var(--off); text-decoration:none; font-size:.85rem; font-weight:600;
+    display:inline-flex; align-items:center; gap:.4rem;
+  }
+  .tel-pill:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:6rem 0 4.5rem; position:relative;}
+  .hero-tag{
+    display:inline-block; border:1px solid rgba(40,224,201,.4); color:var(--cyan);
+    border-radius:999px; padding:.35rem 1rem; font-size:.8rem; font-weight:700; letter-spacing:.5px;
+    background:rgba(40,224,201,.06);
+  }
+  .hero h1{font-size:clamp(2.3rem, 5vw, 4.2rem); line-height:1.15; margin:1.2rem 0 1rem;}
+  .hero p.lead-txt{color:var(--muted); font-size:1.15rem; max-width:640px; line-height:1.9;}
+  .sign-frame{
+    border:2px solid var(--steel); border-radius:20px; padding:2.4rem;
+    background:linear-gradient(145deg, var(--panel), var(--panel-2));
+    position:relative; overflow:hidden;
+  }
+  .sign-frame::before{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.015) 0 2px, transparent 2px 8px);
+    pointer-events:none;
+  }
+  .tube-row{display:flex; align-items:center; gap:.6rem; margin-bottom:.9rem;}
+  .tube{width:8px;height:8px;border-radius:50%;}
+  .tube.a{background:var(--amber); box-shadow:0 0 8px var(--amber);}
+  .tube.c{background:var(--cyan); box-shadow:0 0 8px var(--cyan);}
+
+  .btn-cta{
+    background:var(--amber); border:none; color:#141414; font-weight:800;
+    border-radius:12px; padding:.85rem 1.8rem; font-size:1.02rem;
+    box-shadow:0 0 0 rgba(255,122,51,0); transition:.25s;
+  }
+  .btn-cta:hover{box-shadow:0 0 24px var(--amber-glow); transform:translateY(-2px); color:#141414;}
+  .btn-outline-neon{
+    border:1.5px solid var(--cyan); color:var(--cyan); background:transparent; font-weight:700;
+    border-radius:12px; padding:.8rem 1.6rem; transition:.25s;
+  }
+  .btn-outline-neon:hover{background:rgba(40,224,201,.08); box-shadow:0 0 18px var(--cyan-glow); color:var(--cyan);}
+
+  /* ---------- Section headers ---------- */
+  .sec-eyebrow{color:var(--amber); font-weight:800; font-size:.85rem; letter-spacing:1px; text-transform:uppercase;}
+  .sec-title{font-size:clamp(1.7rem,3vw,2.4rem); font-weight:900; margin-top:.4rem;}
+
+  /* ---------- Service cards ---------- */
+  .svc-card{
+    background:var(--panel); border:1px solid var(--steel); border-radius:16px;
+    padding:1.7rem; height:100%; text-decoration:none; color:var(--off);
+    display:block; position:relative; transition:.28s ease; cursor:pointer;
+    isolation:isolate; overflow:hidden;
+  }
+  .svc-card::after{
+    content:""; position:absolute; inset:0; border-radius:16px; padding:1px;
+    background:linear-gradient(135deg, var(--amber), var(--cyan));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    opacity:0; transition:.3s; z-index:-1;
+  }
+  .svc-card:hover{transform:translateY(-6px); color:var(--off); box-shadow:0 14px 34px rgba(0,0,0,.45);}
+  .svc-card:hover::after{opacity:1;}
+  .svc-icon{
+    width:52px;height:52px; border-radius:12px; background:var(--panel-2);
+    display:flex; align-items:center; justify-content:center; margin-bottom:1.1rem;
+    border:1px solid var(--steel); transition:.3s;
+  }
+  .svc-card:hover .svc-icon{border-color:var(--amber); box-shadow:0 0 16px var(--amber-glow);}
+  .svc-icon svg{width:26px;height:26px; stroke:var(--cyan); transition:.3s;}
+  .svc-card:hover .svc-icon svg{stroke:var(--amber);}
+  .svc-title{font-family:'Cairo',sans-serif; font-weight:800; font-size:1.08rem; margin-bottom:.5rem;}
+  .svc-desc{color:var(--muted); font-size:.9rem; line-height:1.75; margin-bottom:1rem;}
+  .svc-cta{font-size:.82rem; font-weight:700; color:var(--cyan); display:flex; align-items:center; gap:.35rem;}
+  .svc-card:hover .svc-cta{color:var(--amber);}
+  .svc-cta svg{width:14px;height:14px;}
+
+  /* ---------- Why us ---------- */
+  .why-item{border-inline-start:2px solid var(--steel); padding-inline-start:1.2rem; margin-bottom:1.6rem;}
+  .why-item.active{border-inline-start-color:var(--amber);}
+  .why-num{color:var(--steel); font-weight:900; font-size:1.4rem; font-family:'Cairo',sans-serif;}
+
+  /* ---------- Footer / contact ---------- */
+  footer{background:var(--panel); border-top:1px solid var(--steel); padding:3.5rem 0 2rem; margin-top:2rem;}
+  .contact-card{
+    background:linear-gradient(145deg, var(--panel-2), #14171c);
+    border:1px solid var(--steel); border-radius:18px; padding:2.2rem;
+  }
+  .muted{color:var(--muted);}
+  .wa-float{
+    position:fixed; bottom:22px; inset-inline-end:22px; z-index:1200;
+    background:#25d366; color:#0b0b0b; width:60px; height:60px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    box-shadow:0 0 0 0 rgba(37,211,102,.6); animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.55);}
+    70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+  .wa-float svg{width:30px;height:30px;}
+
+  [data-en]{display:none;}
+  html[data-lang="en"] [data-ar]{display:none;}
+  html[data-lang="en"] [data-en]{display:inline-block;}
+  html[data-lang="en"] [data-en].d-block-en{display:block;}
+  html[data-lang="en"] body{font-family:'Cairo',sans-serif;}
+
+  @media (max-width:767px){
+    .hero{padding:3.5rem 0 2.5rem;}
+    .wa-float{width:52px;height:52px; bottom:16px; inset-inline-end:16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar py-3">
+  <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <a href="#top" class="brand">
+      <span class="dot"></span>
+      <span data-ar>أبو عدي للاستيراد</span>
+      <span data-en>Abu Adi Import</span>
+    </a>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <a class="tel-pill d-none d-sm-inline-flex" href="tel:+201116696725">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.63 2.65a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.43-1.27a2 2 0 0 1 2.11-.45c.86.3 1.75.51 2.65.63A2 2 0 0 1 22 16.92z"/></svg>
+        0111 669 6725
+      </a>
+      <button class="lang-switch" id="langBtn" type="button">
+        <span data-ar>EN</span>
+        <span data-en>AR</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-tag" data-ar>دعاية · إعلان · تنفيذ</span>
+        <span class="hero-tag" data-en>Advertising · Design · Build</span>
+        <h1 class="display mt-3">
+          <span data-ar>نُضيء اسم مشروعك <span class="neon-amber">قبل</span> ما يفتح أبوابه</span>
+          <span data-en>We light up your brand <span class="neon-amber">before</span> it opens its doors</span>
+        </h1>
+        <p class="lead-txt">
+          <span data-ar>أبو عدي للاستيراد – خدمات الدعاية والإعلان: من فكرة التصميم على الشاشة، لحرف مضيء على الواجهة. تصميم، طباعة، ديكور، وتنفيذ متكامل في مكان واحد.</span>
+          <span data-en>Abu Adi Import — full advertising services: from the design on your screen to the illuminated letters on your storefront. Design, printing, decor, and full execution under one roof.</span>
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#" class="btn btn-cta whatsapp-link" data-service="عام">
+            <span data-ar>راسلنا على واتساب</span>
+            <span data-en>Chat on WhatsApp</span>
+          </a>
+          <a href="#services" class="btn btn-outline-neon">
+            <span data-ar>تصفح الخدمات</span>
+            <span data-en>Browse Services</span>
+          </a>
+        </div>
+        <div class="d-flex gap-4 mt-4 flex-wrap">
+          <a class="tel-pill" href="tel:+201116696725">01116696725</a>
+          <a class="tel-pill" href="tel:+20124826400">0124826400</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="sign-frame">
+          <div class="tube-row"><span class="tube a"></span><span class="tube c"></span><span class="tube a"></span>
+            <span class="muted small ms-2" data-ar>لوحة الخدمات — مضاءة 24/7</span>
+            <span class="muted small ms-2" data-en>Service board — lit 24/7</span>
+          </div>
+          <h3 class="neon-cyan display mb-3" style="font-size:1.6rem;">
+            <span data-ar>أحرف مضيئة · فلكس · استاندات</span>
+            <span data-en>Illuminated letters · Flex · Standees</span>
+          </h3>
+          <p class="muted" style="line-height:1.9;">
+            <span data-ar>واجهة محلك أول إعلان بتعمله. بنصممها، بنطبعها، وبنركّبها — وشغلنا بيفضل شغال بعد ما نمشي.</span>
+            <span data-en>Your storefront is the first ad you make. We design it, print it, and install it — and it keeps working long after we leave.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="py-5 py-md-6">
+  <div class="container py-4">
+    <div class="text-center mx-auto" style="max-width:640px;">
+      <div class="sec-eyebrow" data-ar>خدماتنا</div>
+      <div class="sec-eyebrow" data-en>Our Services</div>
+      <div class="sec-title">
+        <span data-ar>اضغط على الخدمة يوصّلك واتساب على طول</span>
+        <span data-en>Tap any service — it opens WhatsApp directly</span>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-4" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="py-5" style="background:var(--panel-2); border-top:1px solid var(--steel); border-bottom:1px solid var(--steel);">
+  <div class="container py-4">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <div class="sec-eyebrow" data-ar>ليه أبو عدي</div>
+        <div class="sec-eyebrow" data-en>Why Abu Adi</div>
+        <div class="sec-title mb-3">
+          <span data-ar>من التصميم على الشاشة، لحد التركيب على الأرض</span>
+          <span data-en>From the screen to the storefront</span>
+        </div>
+        <p class="muted" style="line-height:1.9;">
+          <span data-ar>مش بس بنصمم — بننفذ. فريق واحد بيشتغل على التصميم، الطباعة، والديكور، عشان مشروعك يطلع زي ما اتفقنا عليه بالظبط.</span>
+          <span data-en>We don't just design — we build. One team handles design, print, and decor, so your project turns out exactly as agreed.</span>
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <div class="why-item active">
+          <div class="why-num">01</div>
+          <div class="fw-bold"><span data-ar>فريق تصميم وتنفيذ تحت سقف واحد</span><span data-en>Design & build under one roof</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div class="fw-bold"><span data-ar>خامات لافتات وإضاءة معتمدة، مش تجارب</span><span data-en>Trusted signage & lighting materials, not experiments</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div class="fw-bold"><span data-ar>خبرة في مشاريع المدارس والجامعات ورياض الأطفال</span><span data-en>Experience with schools, universities & kindergartens</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div class="fw-bold"><span data-ar>استشارة مجانية لو عندك فكرة مشروع محتاجة توضيح</span><span data-en>Free consultation if you have a project idea to shape</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER / CONTACT ================= -->
+<footer>
+  <div class="container">
+    <div class="contact-card">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <div class="sec-eyebrow" data-ar>تواصل معنا</div>
+          <div class="sec-eyebrow" data-en>Get in touch</div>
+          <div class="sec-title mb-3" style="font-size:1.6rem;">
+            <span data-ar>جاهزين نسمع فكرتك</span>
+            <span data-en>Ready to hear your idea</span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 mb-3">
+            <a class="tel-pill" href="tel:+201116696725">📞 01116696725</a>
+            <a class="tel-pill" href="tel:+20124826400">📞 0124826400</a>
+          </div>
+          <p class="muted mb-1">
+            <span data-ar>الإدارة: مصعب رابح مصطفى</span>
+            <span data-en>Managed by: Mosaab Rabeh Mostafa</span>
+          </p>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <a href="#" class="btn btn-cta whatsapp-link" data-service="عام">
+            <span data-ar>ابدأ محادثة واتساب</span>
+            <span data-en>Start WhatsApp chat</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center muted mt-4 small">
+      <span data-ar>© أبو عدي للاستيراد — خدمات الدعاية والإعلان</span>
+      <span data-en>© Abu Adi Import — Advertising & Design Services</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= FLOATING WHATSAPP ================= -->
+<a href="#" class="wa-float whatsapp-link" data-service="عام" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.37 3 3.98 8.39 3.98 15.06c0 2.24.6 4.34 1.65 6.15L3 29l7.97-2.6a12.06 12.06 0 0 0 5.07 1.11h.01c6.67 0 12.06-5.39 12.06-12.06C28.11 8.39 22.72 3 16.04 3zm0 21.9h-.01a10.1 10.1 0 0 1-5.15-1.41l-.37-.22-3.86 1.26 1.28-3.76-.24-.39a10.07 10.07 0 0 1-1.54-5.32c0-5.59 4.55-10.14 10.15-10.14 2.71 0 5.26 1.06 7.18 2.98a10.08 10.08 0 0 1 2.97 7.17c0 5.6-4.55 10.15-10.15 10.15zm5.55-7.6c-.3-.15-1.79-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.18.2-.35.22-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.68-2.09-.18-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.65-.94-2.26-.25-.6-.5-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.02-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.79-.73 2.04-1.44.25-.7.25-1.31.18-1.44-.08-.13-.28-.2-.58-.35z"/></svg>
+</a>
+
+<script>
+  const WA_MAIN = "201116696725";
+
+  const services = [
+    {
+      icon:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>',
+      ar:{t:"تصميم إعلاني", d:"هوية بصرية، لوجو، وتصميمات إعلانية جاهزة للطباعة أو النشر."},
+      en:{t:"Graphic Design", d:"Brand identity, logos, and print/social-ready designs."},
+      svc:{ar:"تصميم إعلاني", en:"Graphic Design"}
+    },
+    {
+      icon:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/>',
+      ar:{t:"تصميم مواقع", d:"مواقع إلكترونية احترافية تعرض خدماتك وتفتح لك قنوات تواصل جديدة."},
+      en:{t:"Web Design", d:"Professional websites that showcase your business and open new channels."},
+      svc:{ar:"تصميم مواقع", en:"Web Design"}
+    },
+    {
+      icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>',
+      ar:{t:"طباعة لافتات", d:"لافتات خارجية وداخلية بجودة طباعة عالية ومقاومة للعوامل الجوية."},
+      en:{t:"Banner & Sign Printing", d:"Indoor/outdoor signage printed for durability and sharp color."},
+      svc:{ar:"طباعة لافتات", en:"Banner & Sign Printing"}
+    },
+    {
+      icon:'<path d="M4 16l4.5-9 4.5 9"/><path d="M5.5 12.5h6"/><rect x="14" y="7" width="6" height="10" rx="1"/>',
+      ar:{t:"فلكس · بنر · استيكر", d:"طباعة فلكس وبنرات وستيكرات بمقاسات مختلفة لأي مناسبة أو محل."},
+      en:{t:"Flex / Banner / Sticker", d:"Flex prints, banners, and stickers in any size for any occasion."},
+      svc:{ar:"فلكس وبنر واستيكر", en:"Flex, Banner & Sticker"}
+    },
+    {
+      icon:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      ar:{t:"أحرف مضيئة", d:"أحرف ثلاثية الأبعاد مضيئة لواجهة محلك، تشتغل بالليل زي النهار."},
+      en:{t:"Illuminated Letters", d:"3D lit-up letters for your storefront — visible day and night."},
+      svc:{ar:"أحرف مضيئة", en:"Illuminated Letters"}
+    },
+    {
+      icon:'<rect x="7" y="3" width="10" height="18" rx="1"/><path d="M9 21h6"/>',
+      ar:{t:"استاندات", d:"استاندات عرض ورول أب لاند للمعارض والفعاليات والمحلات."},
+      en:{t:"Standees / Roll-ups", d:"Display stands and roll-up banners for events and stores."},
+      svc:{ar:"استاندات", en:"Standees & Roll-ups"}
+    },
+    {
+      icon:'<path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>',
+      ar:{t:"واجهات محلات تجارية", d:"تصميم وتنفيذ واجهات بالكلادينج والحديد والخشب حسب هوية محلك."},
+      en:{t:"Storefront Facades", d:"Cladding, iron & wood facades designed and built for your brand."},
+      svc:{ar:"واجهات محلات تجارية", en:"Storefront Facades"}
+    },
+    {
+      icon:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+      ar:{t:"حملات إعلانية متكاملة", d:"خطة إعلانية كاملة من الفكرة للتنفيذ عبر أكثر من وسيلة إعلان."},
+      en:{t:"Full Ad Campaigns", d:"End-to-end campaign planning and execution across channels."},
+      svc:{ar:"حملات إعلانية متكاملة", en:"Full Ad Campaigns"}
+    },
+    {
+      icon:'<path d="M3 9l9-6 9 6-9 6-9-6z"/><path d="M3 9v6l9 6 9-6V9"/>',
+      ar:{t:"ديكورات وتشطيب", d:"تنفيذ ديكور منازل ومحلات تجارية من التشطيب لحد التسليم."},
+      en:{t:"Decor & Finishing", d:"Home and retail decor execution — from finishing to handover."},
+      svc:{ar:"ديكورات وتشطيب", en:"Decor & Finishing"}
+    },
+    {
+      icon:'<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+      ar:{t:"أفكار لمشاريع مربحة", d:"استشارات لأفكار مشاريع جديدة، من الفكرة للهوية والتنفيذ."},
+      en:{t:"Profitable Project Ideas", d:"Consulting on new business ideas — from concept to identity."},
+      svc:{ar:"أفكار لمشاريع مربحة", en:"Project Idea Consulting"}
+    },
+    {
+      icon:'<path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
+      ar:{t:"تصاميم مدارس وجامعات", d:"دعم وتصميم لافتات ومحتوى بصري للمدارس ورياض الأطفال والجامعات."},
+      en:{t:"Schools & Universities", d:"Signage and visual design support for schools, kindergartens & universities."},
+      svc:{ar:"تصاميم مدارس وجامعات", en:"Schools & Universities Design"}
+    },
+    {
+      icon:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>',
+      ar:{t:"تصميم وطباعة صور", d:"تعديل وتصميم الصور وطباعتها بجودة عالية لأي مقاس."},
+      en:{t:"Photo Design & Printing", d:"Photo editing, design, and high-quality printing in any size."},
+      svc:{ar:"تصميم وطباعة صور", en:"Photo Design & Printing"}
+    }
+  ];
+
+  function waLink(serviceAr, serviceEn){
+    const lang = document.documentElement.getAttribute('data-lang');
+    const text = lang === 'en'
+      ? `Hello, I'd like to ask about: ${serviceEn}`
+      : `مرحباً، حابب أستفسر عن خدمة: ${serviceAr}`;
+    return `https://wa.me/${WA_MAIN}?text=${encodeURIComponent(text)}`;
+  }
+
+  const grid = document.getElementById('svcGrid');
+  services.forEach(s=>{
+    const col = document.createElement('div');
+    col.className = 'col-md-6 col-lg-4';
+    col.innerHTML = `
+      <a class="svc-card whatsapp-link" data-service-ar="${s.svc.ar}" data-service-en="${s.svc.en}">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s.icon}</svg></div>
+        <div class="svc-title"><span data-ar>${s.ar.t}</span><span data-en>${s.en.t}</span></div>
+        <div class="svc-desc"><span data-ar>${s.ar.d}</span><span data-en>${s.en.d}</span></div>
+        <div class="svc-cta">
+          <span data-ar>اطلب الخدمة على واتساب</span>
+          <span data-en>Request on WhatsApp</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>`;
+    grid.appendChild(col);
+  });
+
+  function refreshLinks(){
+    document.querySelectorAll('.whatsapp-link').forEach(el=>{
+      const ar = el.dataset.serviceAr || el.dataset.service || 'عام';
+      const en = el.dataset.serviceEn || 'General inquiry';
+      el.setAttribute('href', waLink(ar, en));
+      el.setAttribute('target','_blank');
+      el.setAttribute('rel','noopener');
+    });
+  }
+
+  const html = document.documentElement;
+  const langBtn = document.getElementById('langBtn');
+  function setLang(lang){
+    html.setAttribute('data-lang', lang);
+    html.setAttribute('lang', lang === 'en' ? 'en' : 'ar');
+    html.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+    refreshLinks();
+  }
+  langBtn.addEventListener('click', ()=>{
+    const cur = html.getAttribute('data-lang') || 'ar';
+    setLang(cur === 'ar' ? 'en' : 'ar');
+  });
+
+  setLang('ar');
+</script>
+</body>
+</html>
